@@ -44,21 +44,24 @@ The `interactivity` property can be used to set whether an element and its desce
 
 A typical use case for `interactivity: inert` is in paginated content, like carousels, when you only want the currently-visible page's content and controls to be interacted with. In such cases, unexpectedly focusing on an off-screen link or button could spoil the experience.
 
-If an element's inert state is specified both by HTML (the `inert` attribute, or an automatic browser setting) and CSS (the `interactive` property) at the same time, the CSS will have no effect — it cannot override the HTML's inertness.
+If an element's inert state is specified both by HTML (the `inert` attribute, or an automatic browser setting) and CSS (the `interactivity` property) at the same time, the CSS will have no effect — it cannot override the HTML's inertness.
 
-For example, the following HTML element will be inert:
+For example, the following off-screen carousel slide will be inert:
 
 ```html
-<button inert>You can't press me</button>
+<section class="offscreen-slide" inert>
+  <h2>Slide 2</h2>
+  <p>Content for the second slide.</p>
+</section>
 ```
 
-Setting `interactive: auto` on it will have no effect.
+Setting `interactivity: auto` on it will have no effect.
 
 ### Default inertness
 
 Most elements are interactive by default, but this is not always the case:
 
-- An element's ancestor may be set to an inert state, via the `interactive` property or the `inert` attribute.
+- An element's ancestor may be set to an inert state, via the `interactivity` property or the `inert` attribute.
 - While a modal {{htmlelement("dialog")}} is displayed, the rest of the page is set to an inert state automatically.
 
 ## Formal definition
@@ -74,6 +77,9 @@ Most elements are interactive by default, but this is not always the case:
 ### Basic `interactivity` usage
 
 In this example we have two {{htmlelement("input")}} elements. The second one has `interactivity: inert` set on it via a class, and therefore is not focusable or editable in supporting browsers.
+
+> [!NOTE]
+> This example isolates the effect of `interactivity: inert`. To make an individual form control unavailable in your own UI, use the HTML [`disabled`](/en-US/docs/Web/HTML/Reference/Attributes/disabled) attribute. A disabled control can still be discovered with assistive technology. An inert control is removed from the accessibility tree.
 
 ```html live-sample___basic-interactivity
 <p>
@@ -323,6 +329,8 @@ Scroll the unordered list horizontally to see the pagination effect — each pag
 {{ EmbedLiveSample("offscreen-inert", "100%", "320") }}
 
 ## Accessibility concerns
+
+Inert content is excluded from the accessibility tree. Use the HTML [`disabled`](/en-US/docs/Web/HTML/Reference/Attributes/disabled) attribute for individual form controls that should remain discoverable while unavailable.
 
 Consider accessibility carefully when making elements inert. By default, there is no visual way to tell whether or not an element or its subtree is inert. As a web developer, it is your responsibility to clearly indicate the content parts that are active and those that are inert.
 
